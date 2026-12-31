@@ -1,12 +1,12 @@
-# Pixelmorph
+# PixelMorph
 
-![Pixelmorph cover](assets/readme-cover.svg)
+A desktop app that rearranges the pixels of an image by brightness.
 
-A focused Python project from Mert Efe Kurt.
+![Original photo and the three PixelMorph sorting modes](screenshots/modes.jpg)
 
-`Python`
+*Top: original, vertical. Bottom: horizontal, global brightness.*
 
-## Start here
+## Run
 
 ```bash
 git clone https://github.com/mertefekurt/pixelmorph.git
@@ -15,16 +15,20 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Project map
+Load an image, choose a sorting method, and save the result as PNG, JPEG, or BMP.
 
-```text
-animations.py       project file
-image_loader.py     project file
-image_processor.py  project file
-image_saver.py      project file
-main.py             application entry
-```
+## Sorting methods
 
-## Repository
+| Method | What it does |
+| --- | --- |
+| Vertical | Sorts each column from dark to light |
+| Horizontal | Sorts each row from dark to light |
+| Global brightness | Sorts every pixel in the image together |
 
-[Open the source on GitHub →](https://github.com/mertefekurt/pixelmorph)
+Brightness is the sum of the red, green, and blue values. Sorting runs in a background thread so the window stays responsive.
+
+## Code
+
+- [image_processor.py](image_processor.py): sorting with NumPy
+- [ui_elements.py](ui_elements.py): PyQt5 window
+- [image_loader.py](image_loader.py) and [image_saver.py](image_saver.py): file dialogs
